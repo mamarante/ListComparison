@@ -25,18 +25,29 @@ A web-based tool to analyze and compare your social media followers and followin
 
 ### 1. Getting Your Follower/Following Lists
 
-The format of your .txt files should have one username per line. Many social media platforms allow you to export these lists. The files might look like this:
+Many social media platforms export follower/following lists in a format that alternates between handles and display names. The files typically look like this:
 
 ```
+popeofpizza
+Matt Amarante
 darrol_harrison
 Darrol Harrison
 jane_smith
 Jane Smith
 tech_guru
-Tech Guru
+someuser
+someuser
+emoji_user
+Cool User 😎
 ```
 
-The tool will automatically clean these lists by removing display names (lines with spaces like "Darrol Harrison") and keeping only the handles (like "darrol_harrison").
+The tool will automatically clean these lists by:
+- **Removing display names**: Lines with spaces (like "Matt Amarante" or "Jane Smith") are filtered out
+- **Removing emoji-containing entries**: Lines with emojis (like "Cool User 😎") are filtered out, since handles cannot contain emojis
+- **Removing duplicates**: Some users have their handle as their display name, so duplicates are automatically removed
+- **Keeping only valid handles**: Only lines without spaces or emojis (like "popeofpizza", "darrol_harrison") are kept
+
+Note: Some users don't have display names, so the tool intelligently identifies which lines are handles vs display names rather than assuming a strict alternating pattern.
 
 ### 2. Running the Application
 
