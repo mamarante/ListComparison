@@ -3,120 +3,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Followers Comparison Tool</title>
+    <title>List Comparison Tool</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>Followers/Following Comparison Tool</h1>
-            <p>Upload your follower and following lists to analyze and compare them</p>
+            <h1>List Comparison Tool</h1>
+            <p>Compare your old and new lists to see what changed</p>
         </header>
 
         <main>
             <section class="upload-section">
                 <div class="upload-group">
-                    <h2>Current Lists</h2>
+                    <h2>Followers Comparison</h2>
                     <div class="file-inputs">
                         <div class="input-group">
-                            <label for="followers-current">Followers List:</label>
-                            <input type="file" id="followers-current" accept=".txt">
-                            <span class="file-name" id="followers-current-name">No file selected</span>
+                            <label for="followers-old">Old Followers List:</label>
+                            <input type="file" id="followers-old" accept=".txt">
+                            <span class="file-name" id="followers-old-name">No file selected</span>
                         </div>
                         <div class="input-group">
-                            <label for="following-current">Following List:</label>
-                            <input type="file" id="following-current" accept=".txt">
-                            <span class="file-name" id="following-current-name">No file selected</span>
+                            <label for="followers-new">New Followers List:</label>
+                            <input type="file" id="followers-new" accept=".txt">
+                            <span class="file-name" id="followers-new-name">No file selected</span>
                         </div>
                     </div>
+                    <button class="compare-btn" onclick="compareFollowers()">Compare Followers</button>
                 </div>
 
                 <div class="upload-group">
-                    <h2>Previous Lists (Optional - for comparison)</h2>
+                    <h2>Following Comparison</h2>
                     <div class="file-inputs">
                         <div class="input-group">
-                            <label for="followers-previous">Previous Followers:</label>
-                            <input type="file" id="followers-previous" accept=".txt">
-                            <span class="file-name" id="followers-previous-name">No file selected</span>
+                            <label for="following-old">Old Following List:</label>
+                            <input type="file" id="following-old" accept=".txt">
+                            <span class="file-name" id="following-old-name">No file selected</span>
                         </div>
                         <div class="input-group">
-                            <label for="following-previous">Previous Following:</label>
-                            <input type="file" id="following-previous" accept=".txt">
-                            <span class="file-name" id="following-previous-name">No file selected</span>
+                            <label for="following-new">New Following List:</label>
+                            <input type="file" id="following-new" accept=".txt">
+                            <span class="file-name" id="following-new-name">No file selected</span>
                         </div>
                     </div>
+                    <button class="compare-btn" onclick="compareFollowing()">Compare Following</button>
                 </div>
-
-                <button id="analyze-btn" class="analyze-btn">Analyze Lists</button>
             </section>
 
             <section class="results-section" id="results-section">
+                <h2>Results</h2>
                 <div class="results-grid">
-                    <div class="result-card">
-                        <h3>Current Followers</h3>
-                        <p class="count" id="followers-count">0</p>
-                        <button class="export-btn" onclick="exportList('current-followers')">Export List</button>
-                        <div class="list-container" id="current-followers-list"></div>
-                    </div>
-
-                    <div class="result-card">
-                        <h3>Current Following</h3>
-                        <p class="count" id="following-count">0</p>
-                        <button class="export-btn" onclick="exportList('current-following')">Export List</button>
-                        <div class="list-container" id="current-following-list"></div>
-                    </div>
-
-                    <div class="result-card highlight">
-                        <h3>Mutual Followers</h3>
-                        <p class="count" id="mutual-count">0</p>
-                        <button class="export-btn" onclick="exportList('mutual-followers')">Export List</button>
-                        <div class="list-container" id="mutual-followers-list"></div>
-                    </div>
-
-                    <div class="result-card">
-                        <h3>You Follow (Not Following Back)</h3>
-                        <p class="count" id="not-following-back-count">0</p>
-                        <button class="export-btn" onclick="exportList('not-following-back')">Export List</button>
-                        <div class="list-container" id="not-following-back-list"></div>
-                    </div>
-
-                    <div class="result-card">
-                        <h3>Following You (You Don't Follow)</h3>
-                        <p class="count" id="followers-only-count">0</p>
-                        <button class="export-btn" onclick="exportList('followers-only')">Export List</button>
-                        <div class="list-container" id="followers-only-list"></div>
-                    </div>
-
-                    <div class="result-card highlight">
+                    <!-- Followers Results -->
+                    <div class="result-card highlight" id="new-followers-card" style="display: none;">
                         <h3>New Followers</h3>
                         <p class="count" id="new-followers-count">0</p>
-                        <button class="export-btn" onclick="exportList('new-followers')">Export List</button>
+                        <p class="description">People who started following you</p>
+                        <button class="export-btn" onclick="exportList('new-followers')">Export</button>
                         <div class="list-container" id="new-followers-list"></div>
                     </div>
 
-                    <div class="result-card">
+                    <div class="result-card" id="lost-followers-card" style="display: none;">
                         <h3>Lost Followers</h3>
                         <p class="count" id="lost-followers-count">0</p>
-                        <button class="export-btn" onclick="exportList('lost-followers')">Export List</button>
+                        <p class="description">People who unfollowed you</p>
+                        <button class="export-btn" onclick="exportList('lost-followers')">Export</button>
                         <div class="list-container" id="lost-followers-list"></div>
                     </div>
 
-                    <div class="result-card highlight">
+                    <!-- Following Results -->
+                    <div class="result-card highlight" id="new-following-card" style="display: none;">
                         <h3>New Following</h3>
                         <p class="count" id="new-following-count">0</p>
-                        <button class="export-btn" onclick="exportList('new-following')">Export List</button>
+                        <p class="description">People you started following</p>
+                        <button class="export-btn" onclick="exportList('new-following')">Export</button>
                         <div class="list-container" id="new-following-list"></div>
                     </div>
 
-                    <div class="result-card">
+                    <div class="result-card" id="unfollowed-card" style="display: none;">
                         <h3>Unfollowed</h3>
                         <p class="count" id="unfollowed-count">0</p>
-                        <button class="export-btn" onclick="exportList('unfollowed')">Export List</button>
+                        <p class="description">People you unfollowed</p>
+                        <button class="export-btn" onclick="exportList('unfollowed')">Export</button>
                         <div class="list-container" id="unfollowed-list"></div>
                     </div>
                 </div>
             </section>
         </main>
+
+        <footer>
+            <p>Upload cleaned .txt files with one username per line</p>
+        </footer>
     </div>
 
     <script src="app.js"></script>

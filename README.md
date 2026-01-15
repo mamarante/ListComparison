@@ -1,132 +1,109 @@
-# Followers/Following Comparison Tool
+# List Comparison Tool
 
-A web-based tool to analyze and compare your social media followers and following lists. This tool helps you identify new followers, mutual followers, and track changes over time.
+A simple web-based tool to compare old and new lists of followers/following to identify who's new and who was removed.
 
 ## Features
 
-- **Upload and Clean Lists**: Upload .txt files of followers and following lists. The tool automatically removes display names (entries with spaces) and keeps only usernames/handles.
-
-- **Current Analysis**:
-  - View cleaned followers and following lists
-  - Identify mutual followers (people who follow you AND you follow back)
-  - Find users you follow but who don't follow you back
-  - Find users who follow you but you don't follow back
-
-- **Historical Comparison**:
-  - Compare current lists with previous versions
-  - Identify new followers
-  - Identify lost followers (unfollowed you)
-  - Track who you recently followed
-  - Track who you recently unfollowed
-
-- **Export Results**: Export any list as a cleaned .txt file for future comparisons or record-keeping.
+- **Compare Followers**: Upload old and new followers lists to see who started following you and who unfollowed
+- **Compare Following**: Upload old and new following lists to see who you started following and who you unfollowed
+- **Export Results**: Download any result list as a .txt file
+- **Privacy First**: All processing happens in your browser - no data is uploaded to any server
 
 ## How to Use
 
-### 1. Getting Your Follower/Following Lists
+### 1. Prepare Your Lists
 
-Many social media platforms export follower/following lists in a format that alternates between handles and display names. The files typically look like this:
+Clean your exported lists so they contain **only usernames**, one per line. Remove any display names, emojis, or extra information. Your files should look like this:
 
 ```
 popeofpizza
-Matt Amarante
 darrol_harrison
-Darrol Harrison
 jane_smith
-Jane Smith
 tech_guru
-someuser
-someuser
-emoji_user
-Cool User 😎
 ```
 
-The tool will automatically clean these lists by:
-- **Removing display names**: Lines with spaces (like "Matt Amarante" or "Jane Smith") are filtered out
-- **Removing emoji-containing entries**: Lines with emojis (like "Cool User 😎") are filtered out, since handles cannot contain emojis
-- **Removing duplicates**: Some users have their handle as their display name, so duplicates are automatically removed
-- **Keeping only valid handles**: Only lines without spaces or emojis (like "popeofpizza", "darrol_harrison") are kept
+### 2. Open the App
 
-Note: Some users don't have display names, so the tool intelligently identifies which lines are handles vs display names rather than assuming a strict alternating pattern.
+Simply open `index.html` in any modern web browser (Chrome, Firefox, Safari, Edge). No installation or server required.
 
-### 2. Running the Application
+### 3. Compare Followers
 
-1. Open `index.html` in any modern web browser (Chrome, Firefox, Safari, Edge)
-2. No server or installation required - it runs entirely in your browser
+1. Click "Choose File" for **Old Followers List** and select your previous followers file
+2. Click "Choose File" for **New Followers List** and select your current followers file
+3. Click the **Compare Followers** button
 
-### 3. Uploading Files
+The app will show:
+- **New Followers**: People who started following you (in new list but not in old list)
+- **Lost Followers**: People who unfollowed you (in old list but not in new list)
 
-**Required Files:**
-- **Followers List**: Your current followers .txt file
-- **Following List**: Your current following .txt file
+### 4. Compare Following
 
-**Optional Files (for comparison):**
-- **Previous Followers**: A previous version of your followers list
-- **Previous Following**: A previous version of your following list
+1. Click "Choose File" for **Old Following List** and select your previous following file
+2. Click "Choose File" for **New Following List** and select your current following file
+3. Click the **Compare Following** button
 
-### 4. Analyzing Results
+The app will show:
+- **New Following**: People you started following (in new list but not in old list)
+- **Unfollowed**: People you unfollowed (in old list but not in new list)
 
-Click the "Analyze Lists" button to process your files. The tool will display:
+### 5. Export Results
 
-#### Current Lists Section
-- **Current Followers**: Cleaned list of all your current followers
-- **Current Following**: Cleaned list of all users you're currently following
-
-#### Relationship Analysis
-- **Mutual Followers**: Users who follow you AND you follow back (highlighted)
-- **You Follow (Not Following Back)**: Users you follow but who don't follow you
-- **Following You (You Don't Follow)**: Users who follow you but you don't follow back
-
-#### Change Detection (if previous lists uploaded)
-- **New Followers**: Users who recently started following you (highlighted)
-- **Lost Followers**: Users who unfollowed you
-- **New Following**: Users you recently followed (highlighted)
-- **Unfollowed**: Users you recently unfollowed
-
-### 5. Exporting Lists
-
-Each result card has an "Export List" button that downloads a cleaned .txt file. These exported files can be:
-- Used as "previous" lists in future comparisons
-- Kept as historical records
-- Imported into other tools
+Each result card has an **Export** button. Click it to download a .txt file of that specific list. You can save these files for:
+- Future comparisons
+- Record keeping
+- Sharing with others
 
 ## Tips
 
-1. **Regular Monitoring**: Export your cleaned followers and following lists regularly to track changes over time
-2. **File Organization**: Keep your exported files organized by date (e.g., `followers_2026-01-12.txt`)
-3. **Privacy**: All processing happens in your browser - no data is uploaded to any server
-4. **Format Flexibility**: The tool handles various text file formats as long as usernames are on separate lines
+1. **File Preparation**: Make sure your lists are cleaned before uploading (one username per line, no display names or emojis)
+2. **Regular Tracking**: Export your lists periodically and use the previous exports as "old" lists for future comparisons
+3. **Organization**: Keep exported files organized by date (e.g., `followers_2026-01-15.txt`)
+4. **Browser Compatibility**: Works in all modern browsers with JavaScript enabled
+
+## How It Works
+
+The app:
+1. Reads your uploaded text files
+2. Splits them into lines, trims whitespace, and normalizes to lowercase
+3. Removes duplicates automatically
+4. Compares the two lists to find differences
+5. Displays who was added (new) and who was removed
 
 ## Technical Details
 
-- **Client-Side Processing**: All file processing happens in your browser using JavaScript
-- **No Server Required**: Pure HTML/CSS/JavaScript application
+- **100% Client-Side**: All processing happens in your browser using JavaScript
+- **No Server Required**: Pure HTML/CSS/JavaScript - just open the file
 - **No Data Collection**: Your data never leaves your computer
-- **Browser Compatibility**: Works in all modern browsers
-
-## Example Workflow
-
-1. Week 1: Upload followers.txt and following.txt, analyze, export cleaned versions
-2. Week 2: Upload new followers.txt and following.txt as "current", upload Week 1 exports as "previous"
-3. Review who's new, who unfollowed, and track your mutual followers
-4. Export Week 2 cleaned lists for next week's comparison
-5. Repeat weekly or whenever you want to track changes
+- **No Dependencies**: No external libraries or frameworks needed
 
 ## File Structure
 
 ```
 ListComparison/
 ├── index.html      # Main application page
-├── app.js          # JavaScript logic for file processing and analysis
+├── app.js          # JavaScript for file processing and comparison
 ├── styles.css      # Styling for the user interface
 └── README.md       # This file
 ```
 
-## Support
+## Privacy & Security
 
-This tool processes standard text files with one username per line. If you encounter issues:
-- Ensure files are .txt format
-- Check that usernames are on separate lines
-- Verify files aren't corrupted or empty
+This tool processes all data locally in your browser. No information is sent to any server. Your follower/following lists remain completely private on your device.
+
+## Troubleshooting
+
+**App doesn't load:**
+- Make sure JavaScript is enabled in your browser
+- Try opening the file directly (file:/// protocol should work fine)
+- Check browser console for any error messages
+
+**Results look wrong:**
+- Ensure your input files are properly cleaned (one username per line)
+- Check that files don't have extra blank lines or special characters
+- Make sure you're uploading the files in the correct order (old vs new)
+
+**Can't export results:**
+- Check that your browser allows downloads
+- Try a different browser if downloads are blocked
 
 Enjoy tracking your social media connections!
