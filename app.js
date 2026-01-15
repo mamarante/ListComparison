@@ -207,6 +207,28 @@ function exportCleanedList() {
 }
 
 // ============================================
+// TAB SWITCHING
+// ============================================
+
+function switchTab(tabName) {
+    // Remove active class from all tabs and content
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabBtns.forEach(btn => btn.classList.remove('active'));
+    tabContents.forEach(content => content.classList.remove('active'));
+
+    // Add active class to selected tab
+    if (tabName === 'followers') {
+        tabBtns[0].classList.add('active');
+        document.getElementById('followers-tab').classList.add('active');
+    } else if (tabName === 'following') {
+        tabBtns[1].classList.add('active');
+        document.getElementById('following-tab').classList.add('active');
+    }
+}
+
+// ============================================
 // LIST COMPARISON FUNCTIONS
 // ============================================
 

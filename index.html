@@ -58,41 +58,53 @@
 
             <div class="section-divider"></div>
 
-            <section class="upload-section">
-                <div class="upload-group">
-                    <h2>Followers Comparison (Optional)</h2>
-                    <p class="section-description">Compare old and new followers lists to see who's new or who unfollowed</p>
-                    <div class="file-inputs">
-                        <div class="input-group">
-                            <label for="followers-old">Old Followers List:</label>
-                            <input type="file" id="followers-old" accept=".txt">
-                            <span class="file-name" id="followers-old-name">No file selected</span>
-                        </div>
-                        <div class="input-group">
-                            <label for="followers-new">New Followers List:</label>
-                            <input type="file" id="followers-new" accept=".txt">
-                            <span class="file-name" id="followers-new-name">No file selected</span>
-                        </div>
-                    </div>
-                    <button class="compare-btn" onclick="compareFollowers()">Compare Followers</button>
+            <section class="comparison-section">
+                <h2>List Comparison</h2>
+
+                <!-- Tab Navigation -->
+                <div class="tab-navigation">
+                    <button class="tab-btn active" onclick="switchTab('followers')">Compare Followers</button>
+                    <button class="tab-btn" onclick="switchTab('following')">Compare Following</button>
                 </div>
 
-                <div class="upload-group">
-                    <h2>Following Comparison (Optional)</h2>
-                    <p class="section-description">Compare old and new following lists to see who you started/stopped following</p>
-                    <div class="file-inputs">
-                        <div class="input-group">
-                            <label for="following-old">Old Following List:</label>
-                            <input type="file" id="following-old" accept=".txt">
-                            <span class="file-name" id="following-old-name">No file selected</span>
+                <!-- Followers Tab -->
+                <div class="tab-content active" id="followers-tab">
+                    <div class="upload-group">
+                        <p class="section-description">Compare old and new followers lists to see who's new or who unfollowed</p>
+                        <div class="file-inputs">
+                            <div class="input-group">
+                                <label for="followers-old">Old Followers List:</label>
+                                <input type="file" id="followers-old" accept=".txt">
+                                <span class="file-name" id="followers-old-name">No file selected</span>
+                            </div>
+                            <div class="input-group">
+                                <label for="followers-new">New Followers List:</label>
+                                <input type="file" id="followers-new" accept=".txt">
+                                <span class="file-name" id="followers-new-name">No file selected</span>
+                            </div>
                         </div>
-                        <div class="input-group">
-                            <label for="following-new">New Following List:</label>
-                            <input type="file" id="following-new" accept=".txt">
-                            <span class="file-name" id="following-new-name">No file selected</span>
-                        </div>
+                        <button class="compare-btn" onclick="compareFollowers()">Analyze Followers</button>
                     </div>
-                    <button class="compare-btn" onclick="compareFollowing()">Compare Following</button>
+                </div>
+
+                <!-- Following Tab -->
+                <div class="tab-content" id="following-tab">
+                    <div class="upload-group">
+                        <p class="section-description">Compare old and new following lists to see who you started/stopped following</p>
+                        <div class="file-inputs">
+                            <div class="input-group">
+                                <label for="following-old">Old Following List:</label>
+                                <input type="file" id="following-old" accept=".txt">
+                                <span class="file-name" id="following-old-name">No file selected</span>
+                            </div>
+                            <div class="input-group">
+                                <label for="following-new">New Following List:</label>
+                                <input type="file" id="following-new" accept=".txt">
+                                <span class="file-name" id="following-new-name">No file selected</span>
+                            </div>
+                        </div>
+                        <button class="compare-btn" onclick="compareFollowing()">Analyze Following</button>
+                    </div>
                 </div>
             </section>
 

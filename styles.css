@@ -258,6 +258,59 @@ main {
     margin: 40px 0;
 }
 
+/* ============================================
+   COMPARISON SECTION WITH TABS
+   ============================================ */
+
+.comparison-section {
+    margin-bottom: 40px;
+}
+
+.comparison-section > h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+    text-align: center;
+}
+
+.tab-navigation {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    justify-content: center;
+}
+
+.tab-btn {
+    padding: 12px 30px;
+    font-size: 1em;
+    font-weight: 600;
+    color: #555;
+    background: #e0e0e0;
+    border: none;
+    border-radius: 10px 10px 0 0;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tab-btn:hover {
+    background: #d0d0d0;
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
 .upload-section {
     margin-bottom: 40px;
 }
