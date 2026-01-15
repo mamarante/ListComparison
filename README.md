@@ -4,6 +4,11 @@ A simple web-based tool to compare old and new lists of followers/following to i
 
 ## Features
 
+- **List Cleaner**: Upload or paste raw unedited lists and clean them with point-and-click deletion
+  - Click any line to mark/unmark it for deletion
+  - Undo/Redo functionality for accidental deletions
+  - Visual feedback with strikethrough and color coding
+  - Export cleaned lists for use in comparisons
 - **Compare Followers**: Upload old and new followers lists to see who started following you and who unfollowed
 - **Compare Following**: Upload old and new following lists to see who you started following and who you unfollowed
 - **Export Results**: Download any result list as a .txt file
@@ -11,9 +16,47 @@ A simple web-based tool to compare old and new lists of followers/following to i
 
 ## How to Use
 
-### 1. Prepare Your Lists
+### 1. Open the App
 
-Clean your exported lists so they contain **only usernames**, one per line. Remove any display names, emojis, or extra information. Your files should look like this:
+Simply open `index.html` in any modern web browser (Chrome, Firefox, Safari, Edge). No installation or server required.
+
+### 2. Clean Your Raw Lists (Optional)
+
+If you have unedited lists with display names mixed in, use the List Cleaner:
+
+1. **Upload or Paste** your raw list:
+   - Click "Choose File" to upload a .txt file, OR
+   - Paste your raw text directly into the text area
+
+2. Click **Load List** to load your data into the editor
+
+3. **Click lines to delete them**:
+   - Click any line to mark it for deletion (it will show strikethrough and turn red)
+   - Click again to unmark it (undo the deletion)
+   - Lines marked for deletion will NOT be included in the exported file
+
+4. **Use Undo/Redo** if you make mistakes:
+   - Click "↶ Undo" to undo the last deletion/undeletion
+   - Click "↷ Redo" to redo an undone action
+   - Supports up to 50 undo levels
+
+5. **Export your cleaned list**:
+   - Click "Export Cleaned List" to download a .txt file
+   - This file will contain only the lines you didn't mark for deletion
+   - Use this cleaned file in the comparison sections below
+
+**Tip**: The cleaner shows statistics at the top:
+- Total lines in your list
+- How many are marked for deletion
+- How many will be kept
+
+### 3. Prepare Your Lists
+
+For comparison, you need cleaned lists with **only usernames**, one per line. You can either:
+- Use the List Cleaner above to create them, OR
+- Manually clean your files beforehand
+
+Cleaned lists should look like this:
 
 ```
 popeofpizza
@@ -22,11 +65,7 @@ jane_smith
 tech_guru
 ```
 
-### 2. Open the App
-
-Simply open `index.html` in any modern web browser (Chrome, Firefox, Safari, Edge). No installation or server required.
-
-### 3. Compare Followers
+### 4. Compare Followers
 
 1. Click "Choose File" for **Old Followers List** and select your previous followers file
 2. Click "Choose File" for **New Followers List** and select your current followers file
@@ -36,7 +75,7 @@ The app will show:
 - **New Followers**: People who started following you (in new list but not in old list)
 - **Lost Followers**: People who unfollowed you (in old list but not in new list)
 
-### 4. Compare Following
+### 5. Compare Following
 
 1. Click "Choose File" for **Old Following List** and select your previous following file
 2. Click "Choose File" for **New Following List** and select your current following file
@@ -46,7 +85,7 @@ The app will show:
 - **New Following**: People you started following (in new list but not in old list)
 - **Unfollowed**: People you unfollowed (in old list but not in new list)
 
-### 5. Export Results
+### 6. Export Results
 
 Each result card has an **Export** button. Click it to download a .txt file of that specific list. You can save these files for:
 - Future comparisons
@@ -55,14 +94,25 @@ Each result card has an **Export** button. Click it to download a .txt file of t
 
 ## Tips
 
-1. **File Preparation**: Make sure your lists are cleaned before uploading (one username per line, no display names or emojis)
-2. **Regular Tracking**: Export your lists periodically and use the previous exports as "old" lists for future comparisons
-3. **Organization**: Keep exported files organized by date (e.g., `followers_2026-01-15.txt`)
-4. **Browser Compatibility**: Works in all modern browsers with JavaScript enabled
+1. **Use the List Cleaner**: If your exported lists have display names mixed in, use the built-in List Cleaner to remove them quickly
+2. **Cleaning Strategy**:
+   - Lines with spaces are usually display names (like "Matt Amarante")
+   - Lines without spaces are usually handles (like "popeofpizza")
+   - Lines with emojis are usually display names
+3. **Regular Tracking**: Export your cleaned lists periodically and use previous exports as "old" lists for future comparisons
+4. **Organization**: Keep exported files organized by date (e.g., `followers_2026-01-15.txt`)
+5. **Undo Is Your Friend**: Don't worry about accidentally deleting the wrong line - just click Undo!
+6. **Browser Compatibility**: Works in all modern browsers with JavaScript enabled
 
 ## How It Works
 
-The app:
+**List Cleaner:**
+1. Loads your raw list from file or paste
+2. Displays each line as a clickable item
+3. Tracks deletions and maintains undo/redo history
+4. Exports only the lines you didn't delete
+
+**List Comparison:**
 1. Reads your uploaded text files
 2. Splits them into lines, trims whitespace, and normalizes to lowercase
 3. Removes duplicates automatically

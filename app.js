@@ -6,6 +6,14 @@ let results = {
     unfollowed: []
 };
 
+// List cleaning state
+let editorState = {
+    lines: [],           // Array of line objects: {text: string, deleted: boolean, index: number}
+    history: [],         // Array of states for undo
+    historyIndex: -1,    // Current position in history
+    maxHistory: 50       // Maximum undo steps
+};
+
 // Initialize event listeners when page loads
 document.addEventListener('DOMContentLoaded', () => {
     // File input change listeners to show selected file names
@@ -20,6 +28,187 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+// ============================================
+// LIST CLEANING FUNCTIONS
+// ============================================
+
+// Load raw list from file or textarea
+async function loadRawList() {
+    const fileInput = document.getElementById('raw-list-file');
+    const pasteInput = document.getElementById('raw-list-paste');
+
+    let text = '';
+
+    // Check if file is selected
+    if (fileInput.files.length > 0) {
+        try {
+            text = await readFileRaw(fileInput.files[0]);
+        } catch (error) {
+            alert('Error reading file: ' + error.message);
+            return;
+        }
+    }
+    // Otherwise check textarea
+    else if (pasteInput.value.trim()) {
+        text = pasteInput.value;
+    }
+    else {
+        alert('Please upload a file or paste text first!');
+        return;
+    }
+
+    // Parse into lines
+    const lines = text.split('\n')
+        .map((line, index) => ({
+            text: line.trim(),
+            deleted: false,
+            index: index
+        }))
+        .filter(line => line.text.length > 0); // Remove empty lines
+
+    if (lines.length === 0) {
+        alert('No lines found in the input!');
+        return;
+    }
+
+    // Initialize editor state
+    editorState.lines = lines;
+    editorState.history = [JSON.parse(JSON.stringify(lines))]; // Deep copy
+    editorState.historyIndex = 0;
+
+    // Show editor section
+    document.getElementById('editor-section').style.display = 'block';
+
+    // Render lines
+    renderEditor();
+
+    // Scroll to editor
+    document.getElementById('editor-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Read file as raw text
+function readFileRaw(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result);
+        reader.onerror = (e) => reject(e);
+        reader.readAsText(file);
+    });
+}
+
+// Render the editor with all lines
+function renderEditor() {
+    const editorDiv = document.getElementById('lines-editor');
+    const lines = editorState.lines;
+
+    editorDiv.innerHTML = '';
+
+    lines.forEach((line, index) => {
+        const lineDiv = document.createElement('div');
+        lineDiv.className = 'editor-line' + (line.deleted ? ' deleted' : '');
+        lineDiv.textContent = line.text;
+        lineDiv.onclick = () => toggleLine(index);
+        editorDiv.appendChild(lineDiv);
+    });
+
+    updateStats();
+    updateUndoRedoButtons();
+}
+
+// Toggle line deletion status
+function toggleLine(index) {
+    // Toggle deleted status
+    editorState.lines[index].deleted = !editorState.lines[index].deleted;
+
+    // Save to history (remove any redo states)
+    editorState.history = editorState.history.slice(0, editorState.historyIndex + 1);
+    editorState.history.push(JSON.parse(JSON.stringify(editorState.lines)));
+    editorState.historyIndex++;
+
+    // Limit history size
+    if (editorState.history.length > editorState.maxHistory) {
+        editorState.history.shift();
+        editorState.historyIndex--;
+    }
+
+    // Re-render
+    renderEditor();
+}
+
+// Undo last action
+function undo() {
+    if (editorState.historyIndex > 0) {
+        editorState.historyIndex--;
+        editorState.lines = JSON.parse(JSON.stringify(editorState.history[editorState.historyIndex]));
+        renderEditor();
+    }
+}
+
+// Redo last undone action
+function redo() {
+    if (editorState.historyIndex < editorState.history.length - 1) {
+        editorState.historyIndex++;
+        editorState.lines = JSON.parse(JSON.stringify(editorState.history[editorState.historyIndex]));
+        renderEditor();
+    }
+}
+
+// Clear all deletions
+function clearDeleted() {
+    editorState.lines.forEach(line => line.deleted = false);
+
+    // Save to history
+    editorState.history = editorState.history.slice(0, editorState.historyIndex + 1);
+    editorState.history.push(JSON.parse(JSON.stringify(editorState.lines)));
+    editorState.historyIndex++;
+
+    renderEditor();
+}
+
+// Update statistics display
+function updateStats() {
+    const total = editorState.lines.length;
+    const deleted = editorState.lines.filter(line => line.deleted).length;
+    const kept = total - deleted;
+
+    document.getElementById('total-lines').textContent = total;
+    document.getElementById('deleted-lines').textContent = deleted;
+    document.getElementById('kept-lines').textContent = kept;
+}
+
+// Update undo/redo button states
+function updateUndoRedoButtons() {
+    document.getElementById('undo-btn').disabled = editorState.historyIndex <= 0;
+    document.getElementById('redo-btn').disabled = editorState.historyIndex >= editorState.history.length - 1;
+}
+
+// Export cleaned list
+function exportCleanedList() {
+    const keptLines = editorState.lines
+        .filter(line => !line.deleted)
+        .map(line => line.text);
+
+    if (keptLines.length === 0) {
+        alert('No lines to export! (All lines are marked for deletion)');
+        return;
+    }
+
+    const content = keptLines.join('\n');
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'cleaned_list.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+// ============================================
+// LIST COMPARISON FUNCTIONS
+// ============================================
 
 // Read file and parse into list
 async function readFile(file) {

@@ -14,6 +14,50 @@
         </header>
 
         <main>
+            <!-- List Cleaning Tool -->
+            <section class="cleaning-section">
+                <h2>List Cleaner</h2>
+                <p class="section-description">Upload or paste your raw list, then click lines to mark them for deletion</p>
+
+                <div class="cleaning-controls">
+                    <div class="input-methods">
+                        <div class="input-group">
+                            <label for="raw-list-file">Upload Raw List:</label>
+                            <input type="file" id="raw-list-file" accept=".txt">
+                            <span class="file-name" id="raw-list-file-name">No file selected</span>
+                        </div>
+                        <div class="or-divider">OR</div>
+                        <div class="paste-group">
+                            <label for="raw-list-paste">Paste List:</label>
+                            <textarea id="raw-list-paste" placeholder="Paste your raw list here (one entry per line)..." rows="6"></textarea>
+                        </div>
+                    </div>
+                    <button class="load-btn" onclick="loadRawList()">Load List</button>
+                </div>
+
+                <div class="editor-section" id="editor-section" style="display: none;">
+                    <div class="editor-controls">
+                        <div class="stats">
+                            <span id="total-lines">0</span> total lines |
+                            <span id="deleted-lines">0</span> marked for deletion |
+                            <span id="kept-lines">0</span> will be kept
+                        </div>
+                        <div class="action-buttons">
+                            <button class="undo-btn" onclick="undo()" id="undo-btn" disabled>↶ Undo</button>
+                            <button class="redo-btn" onclick="redo()" id="redo-btn" disabled>↷ Redo</button>
+                            <button class="clear-btn" onclick="clearDeleted()">Clear All Deletions</button>
+                            <button class="export-cleaned-btn" onclick="exportCleanedList()">Export Cleaned List</button>
+                        </div>
+                    </div>
+                    <div class="editor-hint">
+                        Click any line to mark/unmark it for deletion
+                    </div>
+                    <div class="lines-editor" id="lines-editor"></div>
+                </div>
+            </section>
+
+            <div class="section-divider"></div>
+
             <section class="upload-section">
                 <div class="upload-group">
                     <h2>Followers Comparison</h2>
